@@ -7,6 +7,17 @@
 
 해결: 큰 data를 잘게 쪼개서 action에 담아 dispatch하자. redux-toolkit이 제공하는 `prepare`를 사용하여 data를 가공한 뒤 dispatch하는 경우도 있다.
 
+큰 data 를 action 에 담지 않아도 발생하는 경우 store 에 아래 코드 추가해주기.
+
+```javascript
+middleware: getDefaultMiddleware =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
+```
+  
+
+
 # Knowledge
 ## 1. `createAsyncThunk`를 통한 비동기 작업 시 `extraReducer`의 `action` 객체 내부에 원하는 데이터 찾기
 
