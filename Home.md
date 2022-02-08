@@ -15,6 +15,20 @@ middleware: getDefaultMiddleware =>
       serializableCheck: false,
     }),
 ```
+
+## 2. ReferenceError: Cannot access 'getHomeArticles' before initialization
+발생상황: accessToken이 필요한 `thunk`가 refreshToken 재발급 관련 에러로 인해`rejected` 되었을 때 `authSlice`에 연결하여(extraReducer) `isLogin`을 false를 만들고자 했는데, 해당 `thunk명.rejected`를 추가하자 마자 위와 같은 에러 발생
+
+이유: createSlice가 return하는 slice를 초기화할 때, 해당 slice 내부에 thunk가 아직 읽히지 않았을 경우에 발생(ducks 패턴 구조의 단점?)
+
+![스크린샷 2022-02-08 오후 4 49 41](https://user-images.githubusercontent.com/78777345/152941831-a5d5710f-097a-442d-9d68-fd7d81a651b7.png)
+
+_authSlice가 먼저, homThunk가 나중에 불러와지는데, authSlice에서 먼저 homThunk에서 가져온 thunk를 포함하여 slice를 초기화하려하여 발생하는 것으로 추정_
+
+해결: 굳이 `extraReducer`를 추가하기보단, 해당 thunk에서 `ThunkOptions.dispatch()`를 이용하여 받는 error 메세지가 refreshToken 재발급 관련 에러라면 `authAction.logout()` 액션을 dispatch하도록 변경
+
+![스크린샷 2022-02-08 오후 4 38 14](https://user-images.githubusercontent.com/78777345/152942638-efbfaa29-f5cb-4bf7-91a4-9bca9b09e8d2.png)
+
   
 
 
@@ -54,4 +68,3 @@ await dispatch(postFollow({ token, username }))
   });
 })
 ```
-
