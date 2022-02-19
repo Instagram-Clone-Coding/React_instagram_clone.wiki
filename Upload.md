@@ -1,5 +1,5 @@
 ## svg에 ReactComponent로 가져오고, `theme`의 값(색)을 적용하기
-> [스택오버플로우](https://stackoverflow.com/questions/40796973/how-to-get-the-theme-outside-styled-components)
+> [stackoverflow: How to get the theme outside styled-components?](https://stackoverflow.com/questions/40796973/how-to-get-the-theme-outside-styled-components)
 
 1. 채울 svg 속성을 svg 파일에서 "current"로 변경
 
