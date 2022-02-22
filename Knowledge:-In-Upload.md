@@ -41,3 +41,53 @@ const Cut = ({ currentWidth }: CutProps) => {
 }
 ```
 
+## line-gradient로 input[type="range"] 표현하기
+> 커스텀으로 input range 스타일을 바꾸고 싶을 때 사용합니다.
+1. 기존 스타일 초기화(배경 퍼센트 색 제거 포함)
+```css
+& > input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+& > input[type="range"]:focus {
+    //  blue border 제거
+    outline: none;
+}
+& > input[type="range"]::-ms-track {
+    width: 100%;
+    // 투명
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+& > input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;  // 동그란 원 기본 속성 제거
+}
+```
+
+2. 각각 커스텀 스타일(생략)
+
+3. react two way binding
+
+```ts
+value={scale}
+onChange={scaleChangeHandler}
+```
+3. linear-gradient로 value값 배경색으로 나타내줌
+> 주의: linear-gradient의 첫 번째 퍼센트가 작으면 그라데이션 처리되므로, 50%를 기준으로 to right, to left로 나눠줌
+
+```ts
+style={{
+    background:
+        scale >= 50
+            ? `linear-gradient(to right, white ${scale}%, black ${
+                  100 - scale
+              }%)`
+            : `linear-gradient(to left, black ${
+                  100 - scale
+              }%, white ${scale}%)`,
+}}
+```
+
