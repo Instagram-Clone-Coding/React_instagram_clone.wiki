@@ -90,4 +90,5 @@ style={{
               }%, white ${scale}%)`,
 }}
 ```
+<img width="177" alt="스크린샷 2022-02-22 오후 7 15 26" src="https://user-images.githubusercontent.com/78777345/155111473-3eebc010-b425-45c5-b5ba-bb0188c6b5f0.png">
 
