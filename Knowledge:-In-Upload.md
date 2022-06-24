@@ -215,3 +215,25 @@ context.drawImage(
             };
         }
 ```
+
+## 클릭된 요소로부터 상대적인 마우스 위치 계산하기
+이미지 클릭 이벤트라면
+```ts
+const changeSearchBarPosition = (
+        event: React.MouseEvent<HTMLImageElement>,
+    ) => {
+        const { clientX, clientY, currentTarget } = event; // clientX, clientY는 브라우저 왼쪽, 위로부터 마우스까지 거리
+        const {
+            x: left, // 브라우저 왼쪽으로부터 클릭한 요소까지 거리
+            y: top, // 브라우저 위쪽으로부터 클릭한 요소까지 거리
+            width, // 클릭한 요소의 너비
+            height, // 클릭한 요소의 높이
+        } = currentTarget.getBoundingClientRect(); // getBoundingCientRect()는 클릭된 요소 관련 좌표를 얻을 수 있다
+        const x = ((clientX - left) / width) * 100; // %(비율) 즉, 상대값으로 계산하면 브라우저 resize event에도 대응할 수 있다.
+        const y = ((clientY - top) / height) * 100;
+        setSearchBarPosition({ x, y }); // 상대적인 마우스 위치에 뭔가 띄우고 싶다면 setState를 통해 스타일에 적용(인라인 등등)
+    };
+``` 
+참고 사이트
+[좌표](https://ko.javascript.info/coordinates)
+[마우스 클릭 좌표](https://hianna.tistory.com/493)
